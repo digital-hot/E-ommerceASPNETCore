@@ -1,0 +1,123 @@
+﻿@model EСommerceASPNETCore.ViewModels.CheckoutViewModel
+
+@{
+    ViewData["Title"] = "Оформлення замовлення";
+}
+
+<div class="container my-5">
+    <div class="text-center mb-4">
+        <i class="bi bi-cart-check-fill" style="font-size: 3rem; color: var(--bs-primary);"></i>
+        <h2>Оформлення замовлення</h2>
+        <p class="lead">Залишився останній крок! Будь ласка, заповніть дані для доставки.</p>
+    </div>
+
+    <div class="row g-5">
+        <div class="col-md-7 col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <form asp-action="Checkout" novalidate>
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <h4 class="mb-3">Контактна інформація</h4>
+                        <div class="row g-3">                         
+
+                            <div class="col-12">
+                                <div class="form-floating">
+                                    <input asp-for="PhoneNumber" class="form-control" placeholder="+380..." />
+                                    <label asp-for="PhoneNumber"></label>
+                                </div>
+                                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <h4 class="mb-3">Доставка</h4>
+                        <div class="row g-3">
+
+                            <div class="col-12">
+                                <div class="form-floating">
+                                    <input asp-for="ShippingAddress" class="form-control" placeholder="Адреса" />
+                                    <label asp-for="ShippingAddress"></label>
+                                </div>
+                                <span asp-validation-for="ShippingAddress" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="my-4">
+                            <div class="form-check">
+                                <input id="courier" name="DeliveryMethod" type="radio" class="form-check-input" value="Courier" checked>
+                                <label class="form-check-label" for="courier">Доставка кур'єром</label>
+                            </div>
+                            <div class="form-check">
+                                <input id="novaposhta" name="DeliveryMethod" type="radio" class="form-check-input" value="NovaPoshta">
+                                <label class="form-check-label" for="novaposhta">Самовивіз з Нової Пошти</label>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <h4 class="mb-3">Оплата</h4>
+                        <div class="my-3">
+                            <div class="form-check">
+                                <input id="cash" name="PaymentMethod" type="radio" class="form-check-input" value="Cash" checked>
+                                <label class="form-check-label" for="cash">Готівкою при отриманні</label>
+                            </div>
+                            <div class="form-check">
+                                <input id="card" name="PaymentMethod" type="radio" class="form-check-input" value="Card">
+                                <label class="form-check-label" for="card">Оплата карткою онлайн (недоступно)</label>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                  
+                        <button class="w-100 btn btn-success btn-lg mt-4" type="submit">
+                            <i class="bi bi-check-circle-fill"></i> Підтвердити замовлення
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5 col-lg-4 order-md-last">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="d-flex justify-content-between align-items-center mb-0">
+                        <span>Ваше замовлення</span>
+                        <span class="badge bg-light text-primary rounded-pill">@Model.CartItems.Sum(i => i.Quantity)</span>
+                    </h4>
+                </div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        @foreach (var item in Model.CartItems)
+                        {
+                            <li class="list-group-item d-flex justify-content-between lh-sm">
+                                <div>
+                                    <h6 class="my-0">@item.ProductName</h6>
+                                    <small class="text-muted">Кількість: @item.Quantity</small>
+                                </div>
+                                <span class="text-muted">@((item.Quantity * item.Price).ToString("C"))</span>
+                            </li>
+                        }
+                        <li class="list-group-item d-flex justify-content-between bg-light">
+                            <h5 class="my-1">Всього до сплати:</h5>
+                            <strong class="my-1">@Model.CartTotal.ToString("C")</strong>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card-footer text-center">
+                    <a asp-controller="Cart" asp-action="Index" class="text-decoration-none">
+                        <i class="bi bi-arrow-left-circle"></i> Повернутись до кошика
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
