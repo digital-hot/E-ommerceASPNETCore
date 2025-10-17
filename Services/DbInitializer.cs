@@ -1,7 +1,7 @@
 ﻿using EСommerceASPNETCore.Models;
 using Microsoft.AspNetCore.Identity;
 
-namespace EСommerceASPNETCore.Data
+namespace EСommerceASPNETCore.Services
 {
     public static class DbInitializer
     {
@@ -14,20 +14,17 @@ namespace EСommerceASPNETCore.Data
             string adminPassword = "Admin123!";
             string adminRole = "Admin";
             string userRole = "User";
-
-            //  Створюємо роль Admin, якщо її немає
+            
             if (!await roleManager.RoleExistsAsync(userRole))
             {
                 await roleManager.CreateAsync(new IdentityRole(userRole));
             }
-
-            //  Створюємо роль Admin, якщо її немає
+         
             if (!await roleManager.RoleExistsAsync(adminRole))
             {
                 await roleManager.CreateAsync(new IdentityRole(adminRole));
             }
 
-            // Створюємо адміністратора, якщо його немає
             var adminUser = await userManager.FindByEmailAsync(adminEmail);
             if (adminUser == null)
             {

@@ -9,6 +9,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace EСommerceASPNETCore.Controllers
 {
+    [Authorize]
     public class OrderController : Controller
     {
         private readonly CartService _cartService;
@@ -23,7 +24,7 @@ namespace EСommerceASPNETCore.Controllers
             _userManager = userManager;
         }
         
-        [Authorize]
+        
         // GET: /Order/Checkout
         public async Task<IActionResult> Index()
         {
